@@ -1,0 +1,168 @@
+Appling Middleware
+----------------
+1. [Global Middlewares](#global-middlewares)
+2. [Method Middlewares](#method-middlewares)
+3. [Route Middlewares](#route-middlewares)
+
+## Global Middlewares
+```go
+package main
+
+import (
+	"fmt"
+	"log"
+	"time"
+	"net/http"
+
+    "github.com/vardius/goserver"
+)
+
+func logger(next http.Handler) http.Handler {
+  fn := func(w http.ResponseWriter, r *http.Request) {
+    t1 := time.Now()
+    next.ServeHTTP(w, r)
+    t2 := time.Now()
+    log.Printf("[%s] %q %v\n", r.Method, r.URL.String(), t2.Sub(t1))
+  }
+
+  return http.HandlerFunc(fn)
+}
+
+func example(next http.Handler) http.Handler {
+  fn := func(w http.ResponseWriter, r *http.Request) {
+	//do smth
+    next.ServeHTTP(w, r)
+  }
+
+  return http.HandlerFunc(fn)
+}
+
+func Index(w http.ResponseWriter, r *http.Request) {
+    fmt.Fprint(w, "Welcome!\n")
+}
+
+func Hello(w http.ResponseWriter, r *http.Request) {
+	params, _ := goserver.FromContext(r.Context())
+    fmt.Fprintf(w, "hello, %s!\n", params.Value("name"))
+}
+
+func main() {
+	//apply middlewares to all routes
+	//can pass as many as you want
+    server := goserver.New(logger, example)
+
+    server.GET("/", Index)
+    server.GET("/hello/{name}", Hello)
+
+    log.Fatal(http.ListenAndServe(":8080", server))
+}
+```
+## Method Middlewares
+```go
+package main
+
+import (
+	"fmt"
+	"log"
+	"time"
+	"net/http"
+
+    "github.com/vardius/goserver"
+)
+
+func logger(next http.Handler) http.Handler {
+  fn := func(w http.ResponseWriter, r *http.Request) {
+    t1 := time.Now()
+    next.ServeHTTP(w, r)
+    t2 := time.Now()
+    log.Printf("[%s] %q %v\n", r.Method, r.URL.String(), t2.Sub(t1))
+  }
+
+  return http.HandlerFunc(fn)
+}
+
+func example(next http.Handler) http.Handler {
+  fn := func(w http.ResponseWriter, r *http.Request) {
+	//do smth
+    next.ServeHTTP(w, r)
+  }
+
+  return http.HandlerFunc(fn)
+}
+
+func Index(w http.ResponseWriter, r *http.Request) {
+    fmt.Fprint(w, "Welcome!\n")
+}
+
+func Hello(w http.ResponseWriter, r *http.Request) {
+	params, _ := goserver.FromContext(r.Context())
+    fmt.Fprintf(w, "hello, %s!\n", params.Value("name"))
+}
+
+func main() {
+    server := goserver.New()
+
+    server.GET("/", http.HandlerFunc(Index))
+    server.GET("/hello/{name}", http.HandlerFunc(Hello))
+
+	//apply middlewares to all routes with GET method
+	//can pass as many as you want
+    server.USE("GET", "", logger, example)
+
+    log.Fatal(http.ListenAndServe(":8080", server))
+}
+```
+## Route Middlewares
+```go
+package main
+
+import (
+	"fmt"
+	"log"
+	"time"
+	"net/http"
+
+    "github.com/vardius/goserver"
+)
+
+func logger(next http.Handler) http.Handler {
+  fn := func(w http.ResponseWriter, r *http.Request) {
+    t1 := time.Now()
+    next.ServeHTTP(w, r)
+    t2 := time.Now()
+    log.Printf("[%s] %q %v\n", r.Method, r.URL.String(), t2.Sub(t1))
+  }
+
+  return http.HandlerFunc(fn)
+}
+
+func example(next http.Handler) http.Handler {
+  fn := func(w http.ResponseWriter, r *http.Request) {
+	//do smth
+    next.ServeHTTP(w, r)
+  }
+
+  return http.HandlerFunc(fn)
+}
+
+func Index(w http.ResponseWriter, r *http.Request) {
+    fmt.Fprint(w, "Welcome!\n")
+}
+
+func Hello(w http.ResponseWriter, r *http.Request) {
+	params, _ := goserver.FromContext(r.Context())
+    fmt.Fprintf(w, "hello, %s!\n", params.Value("name"))
+}
+
+func main() {
+    server := goserver.New()
+    server.GET("/", http.HandlerFunc(Index))
+    server.GET("/hello/{name}", http.HandlerFunc(Hello))
+
+	//apply midlewares to route and all it childs
+	//can pass as many as you want
+    server.USE("GET", "/hello/{name}", logger, example)
+
+    log.Fatal(http.ListenAndServe(":8080", server))
+}
+```
