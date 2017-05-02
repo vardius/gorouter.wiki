@@ -1,5 +1,3 @@
-Authentication
-----------------
 1. [Basic Authentication](#basic-authentication)
 
 ## Basic Authentication
