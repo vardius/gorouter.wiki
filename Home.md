@@ -56,12 +56,3 @@ server.GET("/hello/{name:r([a-z]+)go}", http.HandlerFunc(func(w http.ResponseWri
 }))
 ```
 In this case, the route is matched by `/hello/rxxxxxgo` for example, because the `{name}` wildcard matches the regular expression wildcard given (`r([a-z]+)go`). However, `/hello/foo` does not match, because "foo" fails the *name* wildcard. When using wildcards, these are returned in the map from request context. The part of the path that the wildcard matched (e.g. *rxxxxxgo*) is used as value.
-
-Advanced configuration
-----------------
-1. [Appling Middleware](middleware.md)
-2. [Handling Errors](errors.md)
-3. [Serving Files](files.md)
-3. [HTTP2](http2.md)
-4. [Multi-domain / Sub-domains](multi-domain.md)
-4. [Authentication](auth.md)
