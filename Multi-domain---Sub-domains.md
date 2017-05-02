@@ -1,5 +1,3 @@
-Multi-domain / Sub-domains
-----------------
 1. [HostSwitch](#hostswitch)
 
 ## HostSwitch
