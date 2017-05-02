@@ -1,5 +1,3 @@
-Appling Middleware
-----------------
 1. [Global Middlewares](#global-middlewares)
 2. [Method Middlewares](#method-middlewares)
 3. [Route Middlewares](#route-middlewares)
