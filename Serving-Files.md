@@ -1,5 +1,3 @@
-Serving Files
-----------------
 1. [Static Files](#static-files)
 
 ## Static Files
