@@ -4,13 +4,13 @@ Package goserver provide request router with middleware
 
 ### Index
 - [Constants](#constants)
-- [type MiddlewareFunc](type-middlewarefunc)
-- [type Param](type-param)
-- [type Params](type-arams)
-  - func FromContext(ctx context.Context) (Params, bool)
-  - [func (p Params) Value(key string) string](func (p Params) Value(key string) string)
-- [type Server](type-server)
-  - [func New(fs ...MiddlewareFunc) Server](func-new)
+- [type MiddlewareFunc](#type-middlewarefunc)
+- [type Param](#type-param)
+- [type Params](#type-params)
+  - [func FromContext(ctx context.Context) (Params, bool)](#func-fromcontext)
+  - [func (p Params) Value(key string) string](#func-params-value)
+- [type Server](#type-server)
+  - [func New(fs ...MiddlewareFunc) Server](#func-new)
 
 ### Constants
 HTTP methods constants
