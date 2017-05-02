@@ -1,5 +1,3 @@
-Routing
-----------------
 The router determines how to handle that request. Goserver uses a routing tree. Once one branch of the tree matches, only routes inside that branch are considered, not any routes after that branch. When instantiating server, the root node of router tree is created.
 ### Route types
 - Static `/hello`
