@@ -1,5 +1,3 @@
-Handling Errors
-----------------
 1. [Recover Middleware](#recover-middleware)
 
 ## Recover Middleware
