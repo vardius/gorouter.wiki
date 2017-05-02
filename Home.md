@@ -3,14 +3,14 @@ Package goserver provide request router with middleware
 `import "github.com/vardius/goserver"`
 
 ### Index
-- Constants
-- type MiddlewareFunc
-- type Param
-- type Params
+- [Constants](#constants)
+- [type MiddlewareFunc](type-middlewarefunc)
+- [type Param](type-param)
+- [type Params](type-arams)
   - func FromContext(ctx context.Context) (Params, bool)
-  - func (p Params) Value(key string) string
-- type Server
-  - func New(fs ...MiddlewareFunc) Server
+  - [func (p Params) Value(key string) string](func (p Params) Value(key string) string)
+- [type Server](type-server)
+  - [func New(fs ...MiddlewareFunc) Server](func-new)
 
 ### Constants
 HTTP methods constants
