@@ -1,4 +1,4 @@
-Package goserver provide request router with middleware
+Package **goserver** provides request router with middleware
 
 `import "github.com/vardius/goserver"`
 
