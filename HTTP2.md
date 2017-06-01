@@ -10,7 +10,7 @@ import (
     "net/http"
 	
     "golang.org/x/net/http2"
-    "github.com/vardius/goserver"
+    "github.com/vardius/router"
 )
 
 func Pusher(w http.ResponseWriter, r *http.Request) {
@@ -29,10 +29,10 @@ func Pusher(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-    server := goserver.New()
-    server.GET("/", http.HandlerFunc(Pusher))
+    router := gorouter.New()
+    router.GET("/", http.HandlerFunc(Pusher))
 
-    http2.ConfigureServer(server, &http2.Server{})
-    log.Fatal(server.ListenAndServeTLS("server.crt", "server.key"))
+    http2.ConfigureServer(router, &http2.Server{})
+    log.Fatal(router.ListenAndServeTLS("router.crt", "router.key"))
 }
 ```
