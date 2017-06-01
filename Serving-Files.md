@@ -9,7 +9,7 @@ import (
     "log"
     "net/http"
 	
-    "github.com/vardius/goserver"
+    "github.com/vardius/gorouter"
 )
 
 func Index(w http.ResponseWriter, r *http.Request) {
@@ -17,19 +17,19 @@ func Index(w http.ResponseWriter, r *http.Request) {
 }
 
 func Hello(w http.ResponseWriter, r *http.Request) {
-    params, _ := goserver.FromContext(r.Context())
+    params, _ := gorouter.FromContext(r.Context())
     fmt.Fprintf(w, "hello, %s!\n", params.Value("name"))
 }
 
 func main() {
-    server := goserver.New()
-    server.GET("/", http.HandlerFunc(Index))
-    server.GET("/hello/{name}", http.HandlerFunc(Hello))
+    router := gorouter.New()
+    router.GET("/", http.HandlerFunc(Index))
+    router.GET("/hello/{name}", http.HandlerFunc(Hello))
 	//If route not found and the request method equals Get
-	//server will serve files from directory
+	//router will serve files from directory
 	//second parameter decide if prefix should be striped
-    server.ServeFiles("static", false)
+    router.ServeFiles("static", false)
 
-    log.Fatal(http.ListenAndServe(":8080", server))
+    log.Fatal(http.ListenAndServe(":8080", router))
 }
 ```
