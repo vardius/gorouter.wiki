@@ -20,15 +20,15 @@ func (hs HostSwitch) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-	// Initialize a server as usual
-	server := goserver.New()
-	server.GET("/", http.HandlerFunc(Index))
-	server.GET("/hello/{name}", http.HandlerFunc(Hello))
+	// Initialize a router as usual
+	router := gorouter.New()
+	router.GET("/", http.HandlerFunc(Index))
+	router.GET("/hello/{name}", http.HandlerFunc(Hello))
 
-	// Make a new HostSwitch and insert the server (our http handler)
+	// Make a new HostSwitch and insert the router (our http handler)
 	// for example.com and port 12345
 	hs := make(HostSwitch)
-	hs["example.com:12345"] = server
+	hs["example.com:12345"] = router
 
 	// Use the HostSwitch to listen and serve on port 12345
 	log.Fatal(http.ListenAndServe(":12345", hs))
