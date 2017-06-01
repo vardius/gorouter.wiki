@@ -1,63 +1,63 @@
-The biggest competitor is [HttpRouter](https://github.com/julienschmidt/httprouter). However Goserver allows to use *regex* wildcards and handlers implement the `http.Handler` interface type not like `httprouter.Handle`. The request parameters are passed in the **request context**. Goserver also provides [middleware](middleware.md) system and **the performance is comparable**.
+The biggest competitor is [HttpRouter](https://github.com/julienschmidt/httprouter). However GoRouter allows to use *regex* wildcards and handlers implement the `http.Handler` interface type not like `httprouter.Handle`. The request parameters are passed in the **request context**. GoRouter also provides [middleware](middleware.md) system and **the performance is comparable**.
 
 The output
 ```
-BenchmarkGoserverStaticParallel1-4      	50000000	        25.0 ns/op
+BenchmarkGoRouterStaticParallel1-4      	50000000	        25.0 ns/op
 ```
 means that the loop ran 50000000 times at a speed of 25.0 ns per loop. What gives around **40000000 req/sec** !
-Each benchmark name `BenchmarkGoserverStaticParallel1-4 ` means that test used a `static` or `regexp` route path for each node with a nested level `5`. Where `4` stands for CPU number.
+Each benchmark name `BenchmarkGoRouterStaticParallel1-4 ` means that test used a `static` or `regexp` route path for each node with a nested level `5`. Where `4` stands for CPU number.
 
 The benchmarks from file [benchmark_test.go](benchmark_test.go).
 ```
 $ go test -bench=. -cpu=4
-BenchmarkGoserverStatic1-4              	30000000	        44.2 ns/op
-BenchmarkGoserverStatic2-4              	30000000	        44.0 ns/op
-BenchmarkGoserverStatic3-4              	30000000	        43.8 ns/op
-BenchmarkGoserverStatic5-4              	30000000	        43.6 ns/op
-BenchmarkGoserverStatic10-4             	30000000	        44.6 ns/op
-BenchmarkGoserverStatic20-4             	30000000	        44.7 ns/op
-BenchmarkGoserverWildcard1-4            	20000000	        80.5 ns/op
-BenchmarkGoserverWildcard2-4            	10000000	       129 ns/op
-BenchmarkGoserverWildcard3-4            	10000000	       159 ns/op
-BenchmarkGoserverWildcard5-4            	 5000000	       233 ns/op
-BenchmarkGoserverWildcard10-4           	 5000000	       370 ns/op
-BenchmarkGoserverWildcard20-4           	 2000000	       738 ns/op
-BenchmarkGoserverRegexp1-4              	 5000000	       330 ns/op
-BenchmarkGoserverRegexp2-4              	 2000000	       640 ns/op
-BenchmarkGoserverRegexp3-4              	 2000000	       908 ns/op
-BenchmarkGoserverRegexp5-4              	 1000000	      1532 ns/op
-BenchmarkGoserverRegexp10-4             	  500000	      3722 ns/op
-BenchmarkGoserverRegexp20-4             	  300000	      5887 ns/op
-BenchmarkGoserverStaticParallel1-4      	50000000	        25.4 ns/op
-BenchmarkGoserverStaticParallel2-4      	50000000	        28.5 ns/op
-BenchmarkGoserverStaticParallel3-4      	50000000	        25.7 ns/op
-BenchmarkGoserverStaticParallel5-4      	50000000	        25.0 ns/op
-BenchmarkGoserverStaticParallel10-4     	50000000	        25.4 ns/op
-BenchmarkGoserverStaticParallel20-4     	50000000	        25.3 ns/op
-BenchmarkGoserverWildcardParallel1-4    	20000000	        56.5 ns/op
-BenchmarkGoserverWildcardParallel2-4    	20000000	        98.9 ns/op
-BenchmarkGoserverWildcardParallel3-4    	10000000	       131 ns/op
-BenchmarkGoserverWildcardParallel5-4    	10000000	       182 ns/op
-BenchmarkGoserverWildcardParallel10-4   	 5000000	       305 ns/op
-BenchmarkGoserverWildcardParallel20-4   	 2000000	       588 ns/op
-BenchmarkGoserverRegexpParallel1-4      	 5000000	       322 ns/op
-BenchmarkGoserverRegexpParallel2-4      	 2000000	       561 ns/op
-BenchmarkGoserverRegexpParallel3-4      	 2000000	       754 ns/op
-BenchmarkGoserverRegexpParallel5-4      	 1000000	      1278 ns/op
-BenchmarkGoserverRegexpParallel10-4     	  500000	      2528 ns/op
-BenchmarkGoserverRegexpParallel20-4     	  300000	      4707 ns/op
+BenchmarkGoRouterStatic1-4              	30000000	        44.2 ns/op
+BenchmarkGoRouterStatic2-4              	30000000	        44.0 ns/op
+BenchmarkGoRouterStatic3-4              	30000000	        43.8 ns/op
+BenchmarkGoRouterStatic5-4              	30000000	        43.6 ns/op
+BenchmarkGoRouterStatic10-4             	30000000	        44.6 ns/op
+BenchmarkGoRouterStatic20-4             	30000000	        44.7 ns/op
+BenchmarkGoRouterWildcard1-4            	20000000	        80.5 ns/op
+BenchmarkGoRouterWildcard2-4            	10000000	       129 ns/op
+BenchmarkGoRouterWildcard3-4            	10000000	       159 ns/op
+BenchmarkGoRouterWildcard5-4            	 5000000	       233 ns/op
+BenchmarkGoRouterWildcard10-4           	 5000000	       370 ns/op
+BenchmarkGoRouterWildcard20-4           	 2000000	       738 ns/op
+BenchmarkGoRouterRegexp1-4              	 5000000	       330 ns/op
+BenchmarkGoRouterRegexp2-4              	 2000000	       640 ns/op
+BenchmarkGoRouterRegexp3-4              	 2000000	       908 ns/op
+BenchmarkGoRouterRegexp5-4              	 1000000	      1532 ns/op
+BenchmarkGoRouterRegexp10-4             	  500000	      3722 ns/op
+BenchmarkGoRouterRegexp20-4             	  300000	      5887 ns/op
+BenchmarkGoRouterStaticParallel1-4      	50000000	        25.4 ns/op
+BenchmarkGoRouterStaticParallel2-4      	50000000	        28.5 ns/op
+BenchmarkGoRouterStaticParallel3-4      	50000000	        25.7 ns/op
+BenchmarkGoRouterStaticParallel5-4      	50000000	        25.0 ns/op
+BenchmarkGoRouterStaticParallel10-4     	50000000	        25.4 ns/op
+BenchmarkGoRouterStaticParallel20-4     	50000000	        25.3 ns/op
+BenchmarkGoRouterWildcardParallel1-4    	20000000	        56.5 ns/op
+BenchmarkGoRouterWildcardParallel2-4    	20000000	        98.9 ns/op
+BenchmarkGoRouterWildcardParallel3-4    	10000000	       131 ns/op
+BenchmarkGoRouterWildcardParallel5-4    	10000000	       182 ns/op
+BenchmarkGoRouterWildcardParallel10-4   	 5000000	       305 ns/op
+BenchmarkGoRouterWildcardParallel20-4   	 2000000	       588 ns/op
+BenchmarkGoRouterRegexpParallel1-4      	 5000000	       322 ns/op
+BenchmarkGoRouterRegexpParallel2-4      	 2000000	       561 ns/op
+BenchmarkGoRouterRegexpParallel3-4      	 2000000	       754 ns/op
+BenchmarkGoRouterRegexpParallel5-4      	 1000000	      1278 ns/op
+BenchmarkGoRouterRegexpParallel10-4     	  500000	      2528 ns/op
+BenchmarkGoRouterRegexpParallel20-4     	  300000	      4707 ns/op
 ```
 ### [Go HTTP Router Benchmark](https://github.com/julienschmidt/go-http-routing-benchmark)
 **go-http-routing-benchmark** was runned without writing *parameters* to *request context* in case of comparing native router performance.
 #### Memory required only for loading the routing structure for the respective API
 | Router       | Static      | GitHub      | Google+    | Parse      |
 |:-------------|------------:|------------:|-----------:|-----------:|
-| Goserver     | 51016 B     | 87600 B     |  7008 B    | 11712 B    |
+| GoRouter     | 51016 B     | 87600 B     |  7008 B    | 11712 B    |
 | Gorilla Mux  | 670544 B    | 1503424 B   |  71072 B   | 122184 B   |
 | HttpRouter   | 21128 B     | 37464 B     |  2712 B    | 4976 B     |
 
 #### ns/op
-| | **Goserver** | [HttpRouter](https://github.com/julienschmidt/httprouter) | [GorillaMux](https://github.com/gorilla/mux) |
+| | **GoRouter** | [HttpRouter](https://github.com/julienschmidt/httprouter) | [GorillaMux](https://github.com/gorilla/mux) |
 |:-------------|-------------:|------------:|--------------:|
 | Param        | 94           | 114         | 3836          |
 | Param5       | 926          | 458         | 6937          |
@@ -76,7 +76,7 @@ BenchmarkGoserverRegexpParallel20-4     	  300000	      4707 ns/op
 | ParseAll     | 2976         | 2788        | 104968        |
 | StaticAll    | 47875        | 10255       | 1764623       |
 #### B/op
-| | **Goserver** | [HttpRouter](https://github.com/julienschmidt/httprouter) | [GorillaMux](https://github.com/gorilla/mux) |
+| | **GoRouter** | [HttpRouter](https://github.com/julienschmidt/httprouter) | [GorillaMux](https://github.com/gorilla/mux) |
 |:-------------|-----------:|------------:|-----------:|
 | Param        | 32         | 32          | 1056       |
 | Param5       | 848        | 160         | 1184       |
@@ -95,7 +95,7 @@ BenchmarkGoserverRegexpParallel20-4     	  300000	      4707 ns/op
 | ParseAll     | 608        | 640         | 24864      |
 | StaticAll    | 0          | 0           | 115648     |
 #### allocs/op
-| | **Goserver** | [HttpRouter](https://github.com/julienschmidt/httprouter) | [GorillaMux](https://github.com/gorilla/mux) |
+| | **GoRouter** | [HttpRouter](https://github.com/julienschmidt/httprouter) | [GorillaMux](https://github.com/gorilla/mux) |
 |:-------------|---------:|------------:|-------------:|
 | Param        | 1        | 1           | 11           |
 | Param5       | 7        | 1           | 11           |
