@@ -9,7 +9,7 @@ import (
 	"log"
 	"net/http"
 
-    "github.com/vardius/goserver"
+    "github.com/vardius/gorouter"
 )
 
 func BasicAuth(next http.Handler) http.Handler {
@@ -44,12 +44,12 @@ func Protected(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-	server := goserver.New()
-	server.GET("/", http.HandlerFunc(Index))	
-	server.GET("/protected", http.HandlerFunc(Protected))
+	router := gorouter.New()
+	router.GET("/", http.HandlerFunc(Index))	
+	router.GET("/protected", http.HandlerFunc(Protected))
 
-	server.USE("GET", "/protected", BasicAuth)
+	router.USE("GET", "/protected", BasicAuth)
 
-	log.Fatal(http.ListenAndServe(":8080", server))
+	log.Fatal(http.ListenAndServe(":8080", router))
 }
 ```
