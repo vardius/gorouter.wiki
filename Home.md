@@ -1,6 +1,6 @@
-Package **goserver** provides request router with middleware
+Package **gorouter** provides request router with middleware
 
-`import "github.com/vardius/goserver"`
+`import "github.com/vardius/gorouter"`
 
 ### Index
 - [Constants](#constants)
@@ -9,8 +9,8 @@ Package **goserver** provides request router with middleware
 - [type Params](#type-params)
   - [func FromContext(ctx context.Context) (Params, bool)](#func-fromcontext)
   - [func (p Params) Value(key string) string](#func-params-value)
-- [type Server](#type-server)
-  - [func New(fs ...MiddlewareFunc) Server](#func-new)
+- [type Router](#type-router)
+  - [func New(fs ...MiddlewareFunc) Router](#func-new)
 
 ### Constants
 HTTP methods constants
@@ -56,10 +56,10 @@ Value of the request parameter by name
 
     func (p Params) Value(key string) string
 
-### type Server
-Server is a micro framwework, HTTP request router, multiplexer, mux
+### type Router
+Router is a micro framwework, HTTP request router, multiplexer, mux
 
-    type Server interface {
+    type Router interface {
         //Handle adds http.Handler as router handler
         //under given method and patter
         Handle(method, pattern string, handler http.Handler)
@@ -126,6 +126,6 @@ Server is a micro framwework, HTTP request router, multiplexer, mux
     }
 
 ### func New
-New creates new Server instance, return pointer
+New creates new Router instance, return pointer
 
-    func New(fs ...MiddlewareFunc) Server
+    func New(fs ...MiddlewareFunc) Router
