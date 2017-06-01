@@ -12,7 +12,7 @@ import (
 	"time"
 	"net/http"
 
-    "github.com/vardius/goserver"
+    "github.com/vardius/gorouter"
 )
 
 func logger(next http.Handler) http.Handler {
@@ -40,19 +40,19 @@ func Index(w http.ResponseWriter, r *http.Request) {
 }
 
 func Hello(w http.ResponseWriter, r *http.Request) {
-	params, _ := goserver.FromContext(r.Context())
+	params, _ := gorouter.FromContext(r.Context())
     fmt.Fprintf(w, "hello, %s!\n", params.Value("name"))
 }
 
 func main() {
 	//apply middlewares to all routes
 	//can pass as many as you want
-    server := goserver.New(logger, example)
+    router := gorouter.New(logger, example)
 
-    server.GET("/", Index)
-    server.GET("/hello/{name}", Hello)
+    router.GET("/", Index)
+    router.GET("/hello/{name}", Hello)
 
-    log.Fatal(http.ListenAndServe(":8080", server))
+    log.Fatal(http.ListenAndServe(":8080", router))
 }
 ```
 ## Method Middlewares
@@ -65,7 +65,7 @@ import (
 	"time"
 	"net/http"
 
-    "github.com/vardius/goserver"
+    "github.com/vardius/gorouter"
 )
 
 func logger(next http.Handler) http.Handler {
@@ -93,21 +93,21 @@ func Index(w http.ResponseWriter, r *http.Request) {
 }
 
 func Hello(w http.ResponseWriter, r *http.Request) {
-	params, _ := goserver.FromContext(r.Context())
+	params, _ := gorouter.FromContext(r.Context())
     fmt.Fprintf(w, "hello, %s!\n", params.Value("name"))
 }
 
 func main() {
-    server := goserver.New()
+    router := gorouter.New()
 
-    server.GET("/", http.HandlerFunc(Index))
-    server.GET("/hello/{name}", http.HandlerFunc(Hello))
+    router.GET("/", http.HandlerFunc(Index))
+    router.GET("/hello/{name}", http.HandlerFunc(Hello))
 
 	//apply middlewares to all routes with GET method
 	//can pass as many as you want
-    server.USE("GET", "", logger, example)
+    router.USE("GET", "", logger, example)
 
-    log.Fatal(http.ListenAndServe(":8080", server))
+    log.Fatal(http.ListenAndServe(":8080", router))
 }
 ```
 ## Route Middlewares
@@ -120,7 +120,7 @@ import (
 	"time"
 	"net/http"
 
-    "github.com/vardius/goserver"
+    "github.com/vardius/gorouter"
 )
 
 func logger(next http.Handler) http.Handler {
@@ -148,19 +148,19 @@ func Index(w http.ResponseWriter, r *http.Request) {
 }
 
 func Hello(w http.ResponseWriter, r *http.Request) {
-	params, _ := goserver.FromContext(r.Context())
+	params, _ := gorouter.FromContext(r.Context())
     fmt.Fprintf(w, "hello, %s!\n", params.Value("name"))
 }
 
 func main() {
-    server := goserver.New()
-    server.GET("/", http.HandlerFunc(Index))
-    server.GET("/hello/{name}", http.HandlerFunc(Hello))
+    router := gorouter.New()
+    router.GET("/", http.HandlerFunc(Index))
+    router.GET("/hello/{name}", http.HandlerFunc(Hello))
 
 	//apply midlewares to route and all it childs
 	//can pass as many as you want
-    server.USE("GET", "/hello/{name}", logger, example)
+    router.USE("GET", "/hello/{name}", logger, example)
 
-    log.Fatal(http.ListenAndServe(":8080", server))
+    log.Fatal(http.ListenAndServe(":8080", router))
 }
 ```
