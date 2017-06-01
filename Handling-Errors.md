@@ -9,7 +9,7 @@ import (
 	"log"
 	"net/http"
 
-    "github.com/vardius/goserver"
+    "github.com/vardius/gorouter"
 )
 
 func recover(next http.Handler) http.Handler {
@@ -35,10 +35,10 @@ func WithError(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-	server := goserver.New(recoverfunc)
-	server.GET("/", http.HandlerFunc(Index))
-	server.GET("/panic", http.HandlerFunc(WithError))
+	router := gorouter.New(recoverfunc)
+	router.GET("/", http.HandlerFunc(Index))
+	router.GET("/panic", http.HandlerFunc(WithError))
 
-	log.Fatal(http.ListenAndServe(":8080", server))
+	log.Fatal(http.ListenAndServe(":8080", router))
 }
 ```
