@@ -1,3 +1,5 @@
+Passing middleware as follow `A, B, C` will result in `A(B(C( handler )))` where handler is your handler method.
+
 1. [Global Middlewares](#global-middlewares)
 2. [Method Middlewares](#method-middlewares)
 3. [Route Middlewares](#route-middlewares)
