@@ -159,7 +159,7 @@ func main() {
     router.GET("/", http.HandlerFunc(Index))
     router.GET("/hello/{name}", http.HandlerFunc(Hello))
 
-	//apply midlewares to route and all it childs
+	//apply middlewares to route and all it children
 	//can pass as many as you want
     router.USE("GET", "/hello/{name}", logger, example)
 
