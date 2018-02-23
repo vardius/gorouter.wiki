@@ -14,7 +14,7 @@ import (
 	"time"
 	"net/http"
 
-    "github.com/vardius/gorouter"
+        "github.com/vardius/gorouter"
 )
 
 func logger(next http.Handler) http.Handler {
@@ -67,7 +67,7 @@ import (
 	"time"
 	"net/http"
 
-    "github.com/vardius/gorouter"
+        "github.com/vardius/gorouter"
 )
 
 func logger(next http.Handler) http.Handler {
@@ -122,7 +122,7 @@ import (
 	"time"
 	"net/http"
 
-    "github.com/vardius/gorouter"
+        "github.com/vardius/gorouter"
 )
 
 func logger(next http.Handler) http.Handler {
