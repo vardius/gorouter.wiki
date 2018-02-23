@@ -25,10 +25,10 @@ func main() {
     router := gorouter.New()
     router.GET("/", http.HandlerFunc(Index))
     router.GET("/hello/{name}", http.HandlerFunc(Hello))
-	//If route not found and the request method equals Get
-	//router will serve files from directory
-	//second parameter decide if prefix should be striped
-    router.ServeFiles("static", false)
+    //If route not found and the request method equals Get
+    //router will serve files from directory
+    //second parameter decide if prefix should be striped
+    router.ServeFiles(http.Dir("static"), "static", false)
 
     log.Fatal(http.ListenAndServe(":8080", router))
 }
