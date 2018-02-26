@@ -1,5 +1,7 @@
 When having multiple instance of a router you might want to mount one as a sub router of another under some route path, still keeping all middleware.
 
+It doesn't have to be [gorouter](github.com/vardius/gorouter). You can mount other routers as well as long they implement `http.Handler` interface.
+
 ## Mount
 ```go
 package main
