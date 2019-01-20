@@ -28,7 +28,7 @@ var localHostAddresses = map[string]bool{
 }
 
 func Index(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprint(w, "Not protected!\n")
+	fmt.Fprint(w, "Hello!\n")
 }
 
 func main() {
