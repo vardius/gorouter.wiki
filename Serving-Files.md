@@ -4,14 +4,13 @@
 ```go
 package main
 
-import "github.com/vardius/gorouter/v4/context"
-
 import (
     "fmt"
     "log"
     "net/http"
 	
     "github.com/vardius/gorouter"
+    "github.com/vardius/gorouter/v4/context"
 )
 
 func Index(w http.ResponseWriter, r *http.Request) {
