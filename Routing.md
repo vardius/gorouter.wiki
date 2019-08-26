@@ -15,8 +15,10 @@ A full route definition contain up to three parts:
 3. `http.HandleFunc`, which tells the router to handle matched requests to the router with handler.
 Take the following example:
 ```go
+import "github.com/vardius/gorouter/v4/context"
+
 router.GET("/hello/{name:r([a-z]+)go}", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-    params, _ := gorouter.FromContext(r.Context())
+    params, _ := context.Parameters(r.Context())
     fmt.Fprintf(w, "hello, %s!\n", params.Value("name"))
 }))
 ```
