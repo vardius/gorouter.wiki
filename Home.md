@@ -7,7 +7,7 @@ Package **gorouter** provides request router with middleware
 - [type MiddlewareFunc](#type-middlewarefunc)
 - [type Param](#type-param)
 - [type Params](#type-params)
-  - [func FromContext(ctx context.Context) (Params, bool)](#func-fromcontext)
+  - [func Parameters(ctx context.Context) (Params, bool)](#func-parameters)
   - [func (p Params) Value(key string) string](#func-params-value)
 - [type Router](#type-router)
   - [func New(fs ...MiddlewareFunc) Router](#func-new)
@@ -46,10 +46,10 @@ Params slice returned from request context
 
     type Params []Param
 
-### func FromContext
+### func Parameters
 FromContext extracts the request Params ctx, if present.
 
-    func FromContext(ctx context.Context) (Params, bool)
+    func Parameters(ctx context.Context) (Params, bool)
 
 ### func (Params) Value
 Value of the request parameter by name
