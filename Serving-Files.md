@@ -4,6 +4,8 @@
 ```go
 package main
 
+import "github.com/vardius/gorouter/v4/context"
+
 import (
     "fmt"
     "log"
@@ -17,7 +19,7 @@ func Index(w http.ResponseWriter, r *http.Request) {
 }
 
 func Hello(w http.ResponseWriter, r *http.Request) {
-    params, _ := gorouter.FromContext(r.Context())
+    params, _ := context.Parameters(r.Context())
     fmt.Fprintf(w, "hello, %s!\n", params.Value("name"))
 }
 
