@@ -3,7 +3,6 @@ Package **gorouter** provides request router with middleware
 `import "github.com/vardius/gorouter"`
 
 ### Index
-- [Constants](#constants)
 - [type MiddlewareFunc](#type-middlewarefunc)
 - [type Param](#type-param)
 - [type Params](#type-params)
@@ -11,21 +10,6 @@ Package **gorouter** provides request router with middleware
   - [func (p Params) Value(key string) string](#func-params-value)
 - [type Router](#type-router)
   - [func New(fs ...MiddlewareFunc) Router](#func-new)
-
-### Constants
-HTTP methods constants
-
-    const (
-        GET     = "GET"
-        POST    = "POST"
-        PUT     = "PUT"
-        DELETE  = "DELETE"
-        PATCH   = "PATCH"
-        OPTIONS = "OPTIONS"
-        HEAD    = "HEAD"
-        CONNECT = "CONNECT"
-        TRACE   = "TRACE"
-    )
 
 ### type MiddlewareFunc
 MiddlewareFunc is a middleware function type. It accepts as a parameter http.Handler and returns http.Handler as well Long story - short: it is a http.Handler wrapper
