@@ -48,8 +48,8 @@ func Hello(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-    //apply middlewares to all routes
-    //can pass as many as you want
+    // apply middlewares to all routes
+    // can pass as many as you want
     router := gorouter.New(logger, example)
 
     router.GET("/", http.HandlerFunc(Index))
@@ -107,8 +107,8 @@ func main() {
     router.GET("/", http.HandlerFunc(Index))
     router.GET("/hello/{name}", http.HandlerFunc(Hello))
 
-    //apply middlewares to all routes with GET method
-    //can pass as many as you want
+    // apply middlewares to all routes with GET method
+    // can pass as many as you want
     router.USE("GET", "", logger, example)
 
     log.Fatal(http.ListenAndServe(":8080", router))
@@ -141,7 +141,7 @@ func logger(next http.Handler) http.Handler {
 
 func example(next http.Handler) http.Handler {
   fn := func(w http.ResponseWriter, r *http.Request) {
-	//do smth
+    // do smth
     next.ServeHTTP(w, r)
   }
 
@@ -162,8 +162,8 @@ func main() {
     router.GET("/", http.HandlerFunc(Index))
     router.GET("/hello/{name}", http.HandlerFunc(Hello))
 
-	//apply middlewares to route and all it children
-	//can pass as many as you want
+    // apply middlewares to route and all it children
+    // can pass as many as you want
     router.USE("GET", "/hello/{name}", logger, example)
 
     log.Fatal(http.ListenAndServe(":8080", router))
