@@ -12,7 +12,7 @@ import (
         "github.com/vardius/gorouter"
 )
 
-func panicHandler(next http.Handler) http.Handler {
+func recoverMiddleware(next http.Handler) http.Handler {
 	fn := func(w http.ResponseWriter, r *http.Request) {
 		defer func() {
 			if rcv := recover(); rcv != nil {
@@ -35,7 +35,7 @@ func WithError(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-	router := gorouter.New(panicHandler)
+	router := gorouter.New(recoverMiddleware)
 	router.GET("/", http.HandlerFunc(Index))
 	router.GET("/panic", http.HandlerFunc(WithError))
 
