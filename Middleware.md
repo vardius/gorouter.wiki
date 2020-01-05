@@ -104,6 +104,8 @@ func Index(w http.ResponseWriter, r *http.Request) {
 
 func Hello(w http.ResponseWriter, r *http.Request) {
     params, _ := context.Parameters(r.Context())
+    // fmt.Printf(%v, params)
+    // output: []
     fmt.Fprintf(w, "hello, %s!\n", params.Value("name"))
 }
 
