@@ -85,7 +85,7 @@ func logger(next http.Handler) http.Handler {
 
 func example(next http.Handler) http.Handler {
   fn := func(w http.ResponseWriter, r *http.Request) {
-	//do smth
+    // do smth
     next.ServeHTTP(w, r)
   }
 
@@ -98,8 +98,6 @@ func Index(w http.ResponseWriter, r *http.Request) {
 
 func Hello(w http.ResponseWriter, r *http.Request) {
     params, _ := context.Parameters(r.Context())
-    // log.Printf(%v, params)
-    // output: []
     fmt.Fprintf(w, "hello, %s!\n", params.Value("name"))
 }
 
@@ -109,8 +107,8 @@ func main() {
     router.GET("/", http.HandlerFunc(Index))
     router.GET("/hello/{name}", http.HandlerFunc(Hello))
 
-	//apply middlewares to all routes with GET method
-	//can pass as many as you want
+    //apply middlewares to all routes with GET method
+    //can pass as many as you want
     router.USE("GET", "", logger, example)
 
     log.Fatal(http.ListenAndServe(":8080", router))
