@@ -31,7 +31,7 @@ func logger(next http.Handler) http.Handler {
 
 func example(next http.Handler) http.Handler {
   fn := func(w http.ResponseWriter, r *http.Request) {
-	//do smth
+    // do smth
     next.ServeHTTP(w, r)
   }
 
@@ -48,18 +48,12 @@ func Hello(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-	//apply middlewares to all routes
-	//can pass as many as you want
+    //apply middlewares to all routes
+    //can pass as many as you want
     router := gorouter.New(logger, example)
-    /* ./main.go:47:13: cannot use Index (type func(http.ResponseWriter, *http.Request)) as type http.Handler in 
-       argument to router.GET:
-        func(http.ResponseWriter, *http.Request) does not implement http.Handler (missing ServeHTTP method)
-       ./main.go:48:13: cannot use Hello (type func(http.ResponseWriter, *http.Request)) as type http.Handler in 
-       argument to router.GET:
-        func(http.ResponseWriter, *http.Request) does not implement http.Handler (missing ServeHTTP method)
-    */
-    router.GET("/", Index)
-    router.GET("/hello/{name}", Hello)
+
+    router.GET("/", http.HandlerFunc(Index))
+    router.GET("/hello/{name}", http.HandlerFunc(Hello))
 
     log.Fatal(http.ListenAndServe(":8080", router))
 }
