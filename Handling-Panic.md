@@ -12,11 +12,11 @@ import (
         "github.com/vardius/gorouter"
 )
 
-func recoverfunc(next http.Handler) http.Handler {
+func panicHandler(next http.Handler) http.Handler {
 	fn := func(w http.ResponseWriter, r *http.Request) {
 		defer func() {
 			if rcv := recover(); rcv != nil {
-		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
+				http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
 			}
 		}()
 
@@ -35,7 +35,7 @@ func WithError(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-	router := gorouter.New(recoverfunc)
+	router := gorouter.New(panicHandler)
 	router.GET("/", http.HandlerFunc(Index))
 	router.GET("/panic", http.HandlerFunc(WithError))
 
